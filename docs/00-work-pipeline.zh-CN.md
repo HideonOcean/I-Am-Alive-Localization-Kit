@@ -7,6 +7,9 @@
 > 项目：《I Am Alive》（我还活着）PC GOG 版 + PS3 欧版（试玩）本地化
 > 引擎：LEAD Engine（Ubisoft，.umd 容器 + EPCK/UEF 封装）
 > 最后整理：2026-12-11
+>
+> **阅读提示**：本文中的 `package/`、`backup/`、`localization/` 等路径指原始工作目录，
+> 仓库只保留了 `scripts/`、`src/` 与 `docs/`。格式与流程说明不受影响。
 
 ---
 

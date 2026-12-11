@@ -1,0 +1,13 @@
+MENU_CONTINUE,Continue,继续
+MENU_NEW_GAME,New Game,新游戏
+MENU_SETTINGS,Settings,设置
+HUD_HEALTH,Health,生命值
+HUD_STAMINA,Stamina,体力
+"UI_TIP_01",Press [E] to interact,按 [E] 互动
+"UI_TIP_02","Press [E] to pick up",按 [E] 拾取
+"@DIALOG_01","We need to move before dark.",天黑前我们得离开。
+"=FORMULA_LIKE","=SUM(A1:A2)","'=求和（示例）"
+TITLE,Chapter One,第一章
+TITLE#2,Chapter One,第一章标题（重复键第 2 次出现）
+TITLE#3,Chapter One,第一章标题（重复键第 3 次出现）
+ACHIEVEMENT_FIRST,First Steps,

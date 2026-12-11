@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Game data / build output — never commit
+*.umd
+*.pkg
+*.pkg.DEC.EXT/
+*.rap
+*.rif
+*.iso
+*.exe
+*.dll
+*.asi
+*.ttf
+*.otf
+*.dds
+*.dxt5
+*.utx
+*.ffd
+*.int
+*.feu
+
+# Bulk extracted text
+csv/
+txt/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+*.swp
+
+# Temp
+temp/
+build/
+dist/

@@ -27,7 +27,7 @@ verify**, with every format documented at byte level.
 | --- | --- |
 | `loc-*.umd` is not a ZIP | It is an **EPCK** container: zlib pages + a variable-length `FCompactIndex` page table + an inner file table. Fully byte-reproducible. |
 | `UI.umd` is not a ZIP | It is a **UEF** container (Scaleform/Flash resources) with the directory **at the end of the file**. Fully byte-reproducible. |
-| Chinese glyphs won't show | The GOG executable replaces every code point **≥ 0x100** with `0x7F` in one character-conversion routine. The font data was always correct. |
+| Wide characters vanish **in the pickup popup** | This is not a "Chinese" problem. The original executable's pickup-text path handles **single-byte characters only**: code points **≥ 0x100** are replaced with `0x7F`, so CJK — or any other non-ASCII character — disappears **in that popup alone**. Every other UI renders CJK correctly, and the font data was always correct. |
 | Font atlas resizing crashes | The engine is sensitive to **atlas dimensions**, not just the size fields. Growing the atlas is not viable — shrink the character set instead. |
 | Editing text by byte replacement breaks the archive | The inner file table stores offsets; always rebuild through the tool. |
 
@@ -145,7 +145,7 @@ Each row names the **concrete problem** the project helped with, not just "used"
 | [cfwprpht/Make_FSELF_GUI](https://github.com/cfwprpht/Make_FSELF_GUI) | Its source exposed the `make_fself` CLI parameters, proving EBOOT re-signing could be scripted. We used that finding to decide **not** to re-sign (the patch only swaps data files). |
 | [bucanero/ps3iso-utils](https://github.com/bucanero/ps3iso-utils) | `makeps3iso` provided the non-interactive folder→ISO command (`-p0`, `-s`) for the PS3 packaging path. |
 | [joxeankoret/diaphora](https://github.com/joxeankoret/diaphora) | Function-level diffing of the GOG and 3DM executables; it helped show the localization difference was a **single call-site change**, not a broad patch. |
-| [x64dbg/x64dbg](https://github.com/x64dbg/x64dbg) | Debugging and confirming the character-conversion call chain behind the missing CJK glyphs. |
+| [x64dbg/x64dbg](https://github.com/x64dbg/x64dbg) | Debugging and confirming the character-conversion call chain behind the missing wide characters **in the pickup popup**. |
 | **snowb-bmf** | TTF → BMFont rasterization and metrics; the bundled headless CLI is built on its libraries. |
 | **unumd** (Gildor UmdExtract) | A second, independent unpacker used to cross-check our EPCK parser. It can unpack but not repack. |
 

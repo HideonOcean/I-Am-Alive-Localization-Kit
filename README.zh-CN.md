@@ -25,7 +25,7 @@
 | --- | --- |
 | `loc-*.umd` 不是 ZIP | 它是 **EPCK** 容器：zlib 分页 + 变长 `FCompactIndex` 页表 + 内层文件表，可逐字节复现。 |
 | `UI.umd` 不是 ZIP | 它是 **UEF** 容器（Scaleform/Flash 资源），目录在**文件尾部**，可逐字节复现。 |
-| 中文显示不出来 | GOG 版 exe 在单字符转换处把**所有 ≥0x100 的码点替换成 `0x7F`**；字体数据本身一直是对的。 |
+| **拾取弹框**里的宽字符不显示 | 这不是「中文」的问题。游戏原程序在该弹框的文本路径上只按**单字节**处理：**所有 ≥0x100 的码点都被替换成 `0x7F`**，因此中文等任何非 ASCII 字符都显示不出来——**仅限这个弹框**。其它 UI 的中文正常，字体数据本身一直是对的。 |
 | 换图集尺寸会崩溃 | 引擎对**图集尺寸本身**敏感，不只是那几个尺寸字段；扩容不可行，只能削减字符集。 |
 | 按字节替换文本会坏包 | 内层文件表存的是偏移，必须走工具重建。 |
 
@@ -142,7 +142,7 @@ python scripts/rebuild_loc.py roundtrip path/to/loc-int.umd
 | [cfwprpht/Make_FSELF_GUI](https://github.com/cfwprpht/Make_FSELF_GUI) | 源码暴露了 `make_fself` 的命令行参数，证明 EBOOT 重签可以脚本化。我们据此判断**不需要重签**（补丁只换数据文件）。 |
 | [bucanero/ps3iso-utils](https://github.com/bucanero/ps3iso-utils) | `makeps3iso` 提供了免交互的「文件夹 → ISO」命令（`-p0`、`-s`），是 PS3 打包路径的基础。 |
 | [joxeankoret/diaphora](https://github.com/joxeankoret/diaphora) | 对 GOG 与 3DM 两个 exe 做函数级比对，帮助确认本地化差异只是**单个调用点修改**，不是大面积补丁。 |
-| [x64dbg/x64dbg](https://github.com/x64dbg/x64dbg) | 动态调试并确认汉字丢失背后的字符转换调用链。 |
+| [x64dbg/x64dbg](https://github.com/x64dbg/x64dbg) | 动态调试并确认**拾取弹框里**宽字符丢失背后的字符转换调用链。 |
 | **snowb-bmf** | TTF → BMFont 的栅格化与度量；内置的无头 CLI 基于它的库。 |
 | **unumd**（Gildor UmdExtract） | 第二个独立解包器，用于交叉验证 EPCK 解析。只能解包，不能打包。 |
 

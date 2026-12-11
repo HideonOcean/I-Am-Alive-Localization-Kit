@@ -124,6 +124,32 @@ python scripts/rebuild_loc.py roundtrip path/to/loc-int.umd
 
 详见 [docs/01-umd-containers.md](docs/01-umd-containers.md)。
 
+## 开源项目帮助来源（用在了什么问题）
+
+本项目的格式认知与工具链建立在下列开源工作之上。
+下表写明每个项目**具体解决了哪个问题**，而不只是「用过」。
+
+| 项目 | 帮助解决的问题 |
+| --- | --- |
+| [gmutinel/misc-cpp](https://github.com/gmutinel/misc-cpp) | EPCK 头部长期解析错误。它的 Vash UMD 解包器给出了真实字段顺序——`0x10` 是 **1 字节 `Flags`**，不是 u32——页表因此可读，容器才能逐字节复现。 |
+| [jonzlin95/UModel](https://github.com/jonzlin95/UModel) | `UnUbisoft.cpp` 独立佐证了同一套 EPCK 布局，并证明 `SaveUMDArchive` 是死代码。因此不再依赖 UModel 二进制，改为自写打包器。 |
+| [epilx/FFDConverter](https://github.com/eprilx/FFDConverter) | `.fnt` ⇄ `.ffd` 转换。读源码发现它把 `table4.unk` 硬编码为 0——这正是启动闪退的原因。保留转换器，另加一步从可用样本回填该字节。 |
+| [microsoft/DirectXTex](https://github.com/microsoft/DirectXTex) | `texconv` 是最初的 DDS 编码器，也暴露了本项目最大的坑：BC3/DXT5 的 **alpha 段被压成 255**，字形全部丢失。现在它只用于检查 DDS，字体改由自研 `dxt5_encode.py` 编码。 |
+| [TsudaKageyu/minhook](https://github.com/TsudaKageyu/minhook) | ASI 补丁的 inline hook 引擎，用于修复「**≥0x100 的码点被替换成 0x7F**」导致的拾取弹框不显示中文。 |
+| [ThirteenAG/Ultimate-ASI-Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader) | 它的 `update/` 虚拟覆盖目录实现了 **零覆盖** 部署：游戏读到汉化的 `UI.umd` / `loc-int.umd`，原文件一个不动。 |
+| [SvenGDK/PS-Multi-Tools](https://github.com/SvenGDK/PS-Multi-Tools) | 用于查看、解包 PS3 PKG。读源码确认它 **只有 GUI、没有脚本入口**，所以 PS3 链路改用底层 CLI。 |
+| [windsurfer1122/flatz-rif-rap-converters](https://github.com/windsurfer1122/flatz-rif-rap-converters) | `rap2rif` / `rap2rifkey`；其 AES + pbox 变换是「16 字节 RAP → HEN 可用的 RIF」的参考实现。 |
+| [cfwprpht/Make_FSELF_GUI](https://github.com/cfwprpht/Make_FSELF_GUI) | 源码暴露了 `make_fself` 的命令行参数，证明 EBOOT 重签可以脚本化。我们据此判断**不需要重签**（补丁只换数据文件）。 |
+| [bucanero/ps3iso-utils](https://github.com/bucanero/ps3iso-utils) | `makeps3iso` 提供了免交互的「文件夹 → ISO」命令（`-p0`、`-s`），是 PS3 打包路径的基础。 |
+| [joxeankoret/diaphora](https://github.com/joxeankoret/diaphora) | 对 GOG 与 3DM 两个 exe 做函数级比对，帮助确认本地化差异只是**单个调用点修改**，不是大面积补丁。 |
+| [x64dbg/x64dbg](https://github.com/x64dbg/x64dbg) | 动态调试并确认汉字丢失背后的字符转换调用链。 |
+| **snowb-bmf** | TTF → BMFont 的栅格化与度量；内置的无头 CLI 基于它的库。 |
+| **unumd**（Gildor UmdExtract） | 第二个独立解包器，用于交叉验证 EPCK 解析。只能解包，不能打包。 |
+
+另外评估过 QuickBMS 与 XeNTaX 社区脚本，但 EPCK 需要「逐字节精确重建」而非仅提取，
+因此未采用。完整清单（含**没有走通**的路线）见
+[docs/07-tools-and-references.md](docs/07-tools-and-references.md)。
+
 ## 范围与版权
 
 - 不包含任何游戏文件、导出的剧本文本或字体二进制。

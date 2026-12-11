@@ -127,6 +127,33 @@ The `unknown` byte **must not be 0** — copy it from a working descriptor.
 
 More detail in [docs/01-umd-containers.md](docs/01-umd-containers.md).
 
+## Open-source credits — and exactly what each project helped solve
+
+This project would not exist without the following open-source work.
+Each row names the **concrete problem** the project helped with, not just "used".
+
+| Project | What it helped solve |
+| --- | --- |
+| [gmutinel/misc-cpp](https://github.com/gmutinel/misc-cpp) | The EPCK header had been misparsed for a long time. Its Vash UMD unpacker showed the real field order — `Flags` is a **byte** at `0x10`, not a u32 — which made the page table readable and the container byte-reproducible. |
+| [jonzlin95/UModel](https://github.com/jonzlin95/UModel) | `UnUbisoft.cpp` independently confirmed the same EPCK layout, and showed that `SaveUMDArchive` is dead code. That stopped us from relying on the UModel binary and pushed us to write our own packer. |
+| [epilx/FFDConverter](https://github.com/eprilx/FFDConverter) | `.fnt` ⇄ `.ffd` conversion. Reading its source revealed that it hard-codes `table4.unk = 0` — the cause of a launch crash. We kept the converter and added a post-pass that restores the byte from a working sample. |
+| [microsoft/DirectXTex](https://github.com/microsoft/DirectXTex) | `texconv` was our first DDS encoder. It exposed the project's biggest trap: BC3/DXT5 **alpha was flattened to 255**, erasing every glyph. It is now used only to inspect DDS files; fonts are encoded by our own `dxt5_encode.py`. |
+| [TsudaKageyu/minhook](https://github.com/TsudaKageyu/minhook) | The inline-hook engine behind the ASI patch that fixes code points **≥ 0x100 being replaced by 0x7F** in the pickup popup. |
+| [ThirteenAG/Ultimate-ASI-Loader](https://github.com/ThirteenAG/Ultimate-ASI-Loader) | Its `update/` virtual-override directory made **zero-overwrite** deployment possible: the game reads the patched `UI.umd` / `loc-int.umd` while the originals stay untouched. |
+| [SvenGDK/PS-Multi-Tools](https://github.com/SvenGDK/PS-Multi-Tools) | Used to inspect and extract the PS3 PKG. Source review showed it is **GUI-only with no scripting entry point**, which is why the PS3 pipeline uses lower-level CLIs instead. |
+| [windsurfer1122/flatz-rif-rap-converters](https://github.com/windsurfer1122/flatz-rif-rap-converters) | `rap2rif` / `rap2rifkey`; its AES + pbox conversion was the reference for turning the 16-byte RAP into a RIF usable by HEN. |
+| [cfwprpht/Make_FSELF_GUI](https://github.com/cfwprpht/Make_FSELF_GUI) | Its source exposed the `make_fself` CLI parameters, proving EBOOT re-signing could be scripted. We used that finding to decide **not** to re-sign (the patch only swaps data files). |
+| [bucanero/ps3iso-utils](https://github.com/bucanero/ps3iso-utils) | `makeps3iso` provided the non-interactive folder→ISO command (`-p0`, `-s`) for the PS3 packaging path. |
+| [joxeankoret/diaphora](https://github.com/joxeankoret/diaphora) | Function-level diffing of the GOG and 3DM executables; it helped show the localization difference was a **single call-site change**, not a broad patch. |
+| [x64dbg/x64dbg](https://github.com/x64dbg/x64dbg) | Debugging and confirming the character-conversion call chain behind the missing CJK glyphs. |
+| **snowb-bmf** | TTF → BMFont rasterization and metrics; the bundled headless CLI is built on its libraries. |
+| **unumd** (Gildor UmdExtract) | A second, independent unpacker used to cross-check our EPCK parser. It can unpack but not repack. |
+
+We also evaluated QuickBMS and the XeNTaX community scripts; they did not fit
+because EPCK required exact byte-level rebuild rather than extraction.
+Details, including what did **not** work, are in
+[docs/07-tools-and-references.md](docs/07-tools-and-references.md).
+
 ## Scope, legal and credits
 
 - No game files, no extracted script, no font binaries are included.
